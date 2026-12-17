@@ -11,15 +11,15 @@
     .brand{display:flex;align-items:center;gap:12px;color:var(--navy);text-decoration:none}.brand-mark{width:46px;height:46px;border-radius:12px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:25px}
     .nav-actions{display:flex;align-items:center;gap:18px}
     .brand strong{display:block;font-size:20px}.brand small{display:block;color:#6b7280;margin-top:3px}.nav a{color:var(--navy);text-decoration:none;font-weight:bold}
-    .hero{max-width:1180px;margin:28px auto;padding:48px 56px;border-radius:24px;background:linear-gradient(115deg,#0f172a,#1e3a8a,#2563eb);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:36px;overflow:hidden}
-    .hero-content{flex:1;min-width:0}    .hero-photo{width:390px;height:330px;flex:0 0 390px;border-radius:18px;object-fit:cover;object-position:center 22%;border:4px solid #ffffff35;box-shadow:0 18px 40px #07152c55}
+    .hero{max-width:1180px;height:360px;margin:28px auto;border-radius:24px;background-image:linear-gradient(90deg,#07152aee 0%,#0f172ad9 48%,#2563eb55 100%),url('uploads/taifa-owner-wide.png');background-size:cover;background-position:center 34%;color:#fff;display:flex;align-items:center;overflow:hidden}
+    .hero-content{flex:1;max-width:720px;padding:48px 56px;position:relative;z-index:1}
     .hero h1{font-size:46px;line-height:1.15;margin:0 0 16px}.hero p{font-size:18px;line-height:1.7;color:#dbeafe}.primary{display:inline-flex;padding:13px 18px;border-radius:10px;background:var(--orange);color:#fff;text-decoration:none;font-weight:bold}
     .main{max-width:1180px;margin:auto;padding:34px 22px 70px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.section-head h2{margin:0;font-size:30px}.section-head p{margin:7px 0 0;color:#64748b}
     .search{width:260px;padding:11px 13px;border:1px solid #d9dee8;border-radius:9px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:#fff;border:1px solid #edf0f5;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #1e293b0a}
-    .card-image{height:205px;background:#eef2f7;display:grid;place-items:center;overflow:hidden}.card-image img{width:100%;height:100%;object-fit:cover}.placeholder{font-size:58px;color:#94a3b8}.card-body{padding:16px}.card h3{margin:0 0 8px}.price{color:var(--blue);font-size:19px;font-weight:bold;margin-bottom:14px}    .wa-btn{display:flex;justify-content:center;padding:12px;border-radius:9px;background:var(--green);color:#fff;text-decoration:none;font-weight:bold}
+    .card-image{height:205px;background:#eef2f7;display:grid;place-items:center;overflow:hidden}.card-image img{width:100%;height:100%;object-fit:cover}.placeholder{font-size:58px;color:#94a3b8}.card-body{padding:16px}.card h3{margin:0 0 8px}.price{color:var(--blue);font-size:19px;font-weight:bold;margin-bottom:14px}.wa-btn{display:flex;justify-content:center;padding:12px;border-radius:9px;background:var(--green);color:#fff;text-decoration:none;font-weight:bold}
     .order-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.order-options select,.order-options input{width:100%;min-width:0;padding:9px 8px;border:1px solid #d9dee8;border-radius:8px;background:#fff;color:#172033}
     .empty{grid-column:1/-1;text-align:center;background:#fff;border-radius:12px;padding:40px;color:#64748b}footer{background:var(--navy);color:#cbd5e1;text-align:center;padding:24px}
-    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.nav{height:auto;padding:14px 16px}.brand small{display:none}.hero{margin:16px;padding:34px 24px;flex-direction:column;align-items:flex-start}.hero h1{font-size:34px}.hero-photo{width:100%;height:220px;flex-basis:auto}.section-head{flex-direction:column;gap:12px}.search{width:100%}.main{padding-inline:16px}.grid{gap:10px}.card-image{height:150px}.card-body{padding:12px}.card h3{font-size:15px}.brand strong{font-size:16px}}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.nav{height:auto;padding:14px 16px}.brand small{display:none}.hero{height:420px;margin:16px;background-position:center}.hero-content{padding:34px 24px}.hero h1{font-size:34px}.section-head{flex-direction:column;gap:12px}.search{width:100%}.main{padding-inline:16px}.grid{gap:10px}.card-image{height:150px}.card-body{padding:12px}.card h3{font-size:15px}.brand strong{font-size:16px}}
   </style>
 </head>
 <body>
@@ -33,7 +33,6 @@
       <p>Taifa Electrical Engineering<br>Shaoraid Bazer, Kaligonj, Gazipur<br>WhatsApp-এ সরাসরি অর্ডার করুন।</p>
       <a class="primary" href="#products">পণ্য দেখুন ↓</a>
     </div>
-    <img class="hero-photo" src="uploads/taifa-owner.png" alt="Taifa Electrical Engineering owner">
   </section>
   <main class="main" id="products">
     <div class="section-head"><div><h2>আমাদের পণ্যসমূহ</h2><p>প্রয়োজন অনুযায়ী পণ্য বেছে WhatsApp-এ অর্ডার করুন</p></div><input class="search" id="search" type="search" placeholder="পণ্য খুঁজুন..." oninput="render()"></div>
@@ -45,40 +44,21 @@
     document.getElementById('year').textContent=new Date().getFullYear();
     async function loadCatalog(){
       try{
-        const [productsResponse, configResponse]=await Promise.all([
-          fetch('data/products.json',{cache:'no-store'}),
-          fetch('data/site.json',{cache:'no-store'})
-        ]);
+        const [productsResponse, configResponse]=await Promise.all([fetch('data/products.json',{cache:'no-store'}),fetch('data/site.json',{cache:'no-store'})]);
         if(!productsResponse.ok) throw new Error('Products could not be loaded');
         products=await productsResponse.json();
-        if(configResponse.ok){
-          const config=await configResponse.json();
-          whatsapp=config.whatsapp||'';
-        }
+        if(configResponse.ok){const config=await configResponse.json();whatsapp=config.whatsapp||'';}
       }catch(error){document.getElementById('productGrid').innerHTML='<div class="empty">পণ্য লোড করা যায়নি</div>';return;}
       render();
     }
     function render(){
       const q=document.getElementById('search').value.trim().toLowerCase();
       const visible=products.filter(p=>String(p.name).toLowerCase().includes(q));
-      const grid=document.getElementById('productGrid');
+      const grid=document.getElementByById('productGrid');
       if(!visible.length){grid.innerHTML='<div class="empty">কোনো পণ্য পাওয়া যায়নি</div>';return;}
-      grid.innerHTML=visible.map(p=>{
-        const cardId=escapeAttr(String(p.id));
-        return `<article class="card"><div class="card-image">${p.image?`<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}">`:'<span class="placeholder">⚡</span>'}</div><div class="card-body"><h3>${escapeHTML(p.name)}</h3><div class="price">৳ ${escapeHTML(p.price)}</div><div class="order-options"><select id="unit-${cardId}" aria-label="অর্ডারের ধরন"><option value="পাইকারি">পাইকারি</option><option value="খুচরা">খুচরা</option></select><input id="qty-${cardId}" type="number" min="1" value="1" aria-label="পরিমাণ"></div><a class="wa-btn" href="#" onclick="orderWhatsApp('${cardId}'); return false;">WhatsApp অর্ডার</a></div></article>`;
-      }).join('');
+      grid.innerHTML=visible.map(p=>{const cardId=escapeAttr(String(p.id));return `<article class="card"><div class="card-image">${p.image?`<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}">`:'<span class="placeholder">⚡</span>'}</div><div class="card-body"><h3>${escapeHTML(p.name)}</h3><div class="price">৳ ${escapeHTML(p.price)}</div><div class="order-options"><select id="unit-${cardId}" aria-label="অর্ডারের ধরন"><option value="পাইকারি">পাইকারি</option><option value="খুচরা">খুচরা</option></select><input id="qty-${cardId}" type="number" min="1" value="1" aria-label="পরিমাণ"></div><a class="wa-btn" href="#" onclick="orderWhatsApp('${cardId}'); return false;">WhatsApp অর্ডার</a></div></article>`;}).join('');
     }
-    function orderWhatsApp(cardId){
-      const product=products.find(p=>String(p.id)===cardId);
-      if(!product)return;
-      const unit=document.getElementById(`unit-${cardId}`).value;
-      const quantity=Number(document.getElementById(`qty-${cardId}`).value||1);
-      const text=encodeURIComponent(`আসসালামু আলাইকুম, আমি "${product.name}" পণ্যটি অর্ডার করতে চাই। ধরন: ${unit}, পরিমাণ: ${quantity}, দাম: ৳${product.price}`);
-      let waNumber=whatsapp.replace(/\D/g,'');
-      if(waNumber.startsWith('0')) waNumber='88'+waNumber;
-      const link=waNumber?`https://wa.me/${waNumber}?text=${text}`:`https://wa.me/?text=${text}`;
-      window.open(link,'_blank','noopener');
-    }
+    function orderWhatsApp(cardId){const product=products.find(p=>String(p.id)===cardId);if(!product)return;const unit=document.getElementById(`unit-${cardId}`).value;const quantity=Number(document.getElementById(`qty-${cardId}`).value||1);const text=encodeURIComponent(`আসসালামু আলাইকুম, আমি "${product.name}" পণ্যটি অর্ডার করতে চাই। ধরন: ${unit}, পরিমাণ: ${quantity}, দাম: ৳${product.price}`);let waNumber=whatsapp.replace(/\D/g,'');if(waNumber.startsWith('0'))waNumber='88'+waNumber;const link=waNumber?`https://wa.me/${waNumber}?text=${text}`:`https://wa.me/?text=${text}`;window.open(link,'_blank','noopener');}
     function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
     function escapeAttr(v){return escapeHTML(v).replace(/`/g,'&#96;')}
     loadCatalog();
