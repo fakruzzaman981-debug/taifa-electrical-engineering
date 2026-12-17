@@ -1,20 +1,16 @@
 [
-    {
-        "id": 1795426506134,
-        "name": "100 w-bulb",
-        "price": "150",
-        "image": "uploads\/taifa-5f7bcef4c653e247.jpeg"
-    },
-    {
-        "id": 1795426463527,
-        "name": "100 w-bulb",
-        "price": "100",
-        "image": "uploads\/taifa-b651c6b718d07333.jpeg"
-    },
-    {
-        "id": 1795426090416,
-        "name": "joykali lightt",
-        "price": "220",
-        "image": "uploads\/taifa-538a92f7db232e36.jpeg"
-    }
+  {
+    "id": 1797501387798,
+    "name": "অনিক চার্জার",
+    "price": "120",
+    "wholesalePrice": "90",
+    "minWholesale": 12,
+    "image": "uploads/taifa-99af119a3c060a6f.jpg"
+  },
+  {
+    "id": 1795426090416,
+    "name": "joykali lightt",
+    "price": "220",
+    "image": "uploads/taifa-538a92f7db232e36.jpeg"
+  }
 ]
