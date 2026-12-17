@@ -64,15 +64,38 @@
       if(!visible.length){grid.innerHTML='<div class="empty">কোনো পণ্য পাওয়া যায়নি</div>';return;}
       grid.innerHTML=visible.map(p=>{
         const cardId=escapeAttr(String(p.id));
-        return `<article class="card"><div class="card-image">${p.image?`<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}">`:'<span class="placeholder">⚡</span>'}</div><div class="card-body"><h3>${escapeHTML(p.name)}</h3><div class="price">৳ ${escapeHTML(p.price)}</div><div class="order-options"><select id="unit-${cardId}" aria-label="অর্ডারের ধরন"><option value="পাইকারি">পাইকারি</option><option value="খুচরা">খুচরা</option></select><input id="qty-${cardId}" type="number" min="1" value="1" aria-label="পরিমাণ"></div><a class="wa-btn" href="#" onclick="orderWhatsApp('${cardId}'); return false;">WhatsApp অর্ডার</a></div></article>`;
+        const wholesalePrice=p.wholesalePrice||p.price;
+        const minWholesale=Math.max(1,Number(p.minWholesale||1));
+        return `<article class="card"><div class="card-image">${p.image?`<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}">`:'<span class="placeholder">⚡</span>'}</div><div class="card-body"><h3>${escapeHTML(p.name)}</h3><div class="price" id="price-${cardId}">৳ ${escapeHTML(p.price)}</div><div class="order-options"><select id="unit-${cardId}" aria-label="অর্ডারের ধরন" onchange="changeOrderType('${cardId}')"><option value="খুচরা">খুচরা</option><option value="পাইকারি">পাইকারি</option></select><input id="qty-${cardId}" type="number" min="1" value="1" aria-label="পরিমাণ"></div><a class="wa-btn" href="#" onclick="orderWhatsApp('${cardId}'); return false;">WhatsApp অর্ডার</a></div></article>`;
       }).join('');
+    }
+    function changeOrderType(cardId){
+      const product=products.find(p=>String(p.id)===cardId);
+      if(!product)return;
+      const unit=document.querySelector(`#unit-${cardId}`).value;
+      const quantity=document.querySelector(`#qty-${cardId}`);
+      const price=document.querySelector(`#price-${cardId}`);
+      if(unit==='পাইকারি'){
+        const min=Math.max(1,Number(product.minWholesale||1));
+        quantity.min=min;
+        if(Number(quantity.value||1)<min)quantity.value=min;
+        price.textContent=`৳ ${product.wholesalePrice||product.price} / পিস`;
+      }else{
+        quantity.min=1;
+        quantity.value=Math.max(1,Number(quantity.value||1));
+        price.textContent=`৳ ${product.price} / পিস`;
+      }
     }
     function orderWhatsApp(cardId){
       const product=products.find(p=>String(p.id)===cardId);
       if(!product)return;
-      const unit=document.getElementById(`unit-${cardId}`).value;
-      const quantity=Number(document.getElementById(`qty-${cardId}`).value||1);
-      const text=encodeURIComponent(`আসসালামু আলাইকুম, আমি "${product.name}" পণ্যটি অর্ডার করতে চাই। ধরন: ${unit}, পরিমাণ: ${quantity}, দাম: ৳${product.price}`);
+      const unit=document.querySelector(`#unit-${cardId}`).value;
+      const quantity=Number(document.querySelector(`#qty-${cardId}`).value||1);
+      const min=Math.max(1,Number(product.minWholesale||1));
+      if(unit==='পাইকারি'&&quantity<min){alert(`পাইকারির ন্যূনতম অর্ডার ${min} পিস`);return;}
+      const unitPrice=unit==='পাইকারি'?(product.wholesalePrice||product.price):product.price;
+      const total=Number(unitPrice)*quantity;
+      const text=encodeURIComponent(`আসসালামু আলাইকুম, আমি "${product.name}" পণ্যটি অর্ডার করতে চাই। ধরন: ${unit}, পরিমাণ: ${quantity} পিস, প্রতি পিস: ৳${unitPrice}, মোট: ৳${total}`);
       let waNumber=whatsapp.replace(/\D/g,'');
       if(waNumber.startsWith('0')) waNumber='88'+waNumber;
       const link=waNumber?`https://wa.me/${waNumber}?text=${text}`:`https://wa.me/?text=${text}`;
