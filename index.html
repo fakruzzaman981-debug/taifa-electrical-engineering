@@ -61,7 +61,7 @@
       if(!visible.length){grid.innerHTML='<div class="empty">কোনো পণ্য পাওয়া যায়নি</div>';return;}
       grid.innerHTML=visible.map(p=>{
         const cardId=escapeAttr(String(p.id));
-        return `<article class="card"><div class="card-image">${p.image?`<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}">`:'<span class="placeholder">⚡</span>'}</div><div class="card-body"><h3>${escapeHTML(p.name)}</h3><div class="price">৳ ${escapeHTML(p.price)}</div><div class="order-options"><select id="unit-${cardId}" aria-label="অর্ডারের ধরন"><option value="পাইকারি">পাইকারি</option></select><input id="qty-${cardId}" type="number" min="1" value="1" aria-label="পরিমাণ"></div><a class="wa-btn" href="#" onclick="orderWhatsApp('${cardId}'); return false;">WhatsApp অর্ডার</a></div></article>`;
+        return `<article class="card"><div class="card-image">${p.image?`<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}">`:'<span class="placeholder">⚡</span>'}</div><div class="card-body"><h3>${escapeHTML(p.name)}</h3><div class="price">৳ ${escapeHTML(p.price)}</div><div class="order-options"><select id="unit-${cardId}" aria-label="অর্ডারের ধরন"><option value="পাইকারি">পাইকারি</option><option value="খুচরা">খুচরা</option></select><input id="qty-${cardId}" type="number" min="1" value="1" aria-label="পরিমাণ"></div><a class="wa-btn" href="#" onclick="orderWhatsApp('${cardId}'); return false;">WhatsApp অর্ডার</a></div></article>`;
       }).join('');
     }
     function orderWhatsApp(cardId){
